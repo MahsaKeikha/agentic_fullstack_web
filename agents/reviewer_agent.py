@@ -11,8 +11,13 @@ class ReviewerAgent(BaseAgent):
 
     def run(self, app_id: str, **kwargs) -> AgentResult:
         result = AgentResult(ok=True, output="")
-        from config import DRAFTS_DIR, SPECS_DIR
-        fs = (DRAFTS_DIR / f"{app_id}_fullstack.md").read_text(encoding="utf-8") if (DRAFTS_DIR / f"{app_id}_fullstack.md").exists() else ""
+        from config import DRAFTS_DIR
+
+        fs = (
+            (DRAFTS_DIR / f"{app_id}_fullstack.md").read_text(encoding="utf-8")
+            if (DRAFTS_DIR / f"{app_id}_fullstack.md").exists()
+            else ""
+        )
         user = (
             f"App: {app_id}\n\n## UX\n{self.memory.read_note(f'{app_id}_ux')}\n\n"
             f"## Full stack\n{fs}\n\nSpec review."
